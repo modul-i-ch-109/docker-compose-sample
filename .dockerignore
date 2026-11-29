@@ -1,0 +1,7 @@
+# Build context is the repository root (see dockerfiles/).
+.git
+**/node_modules
+**/dist
+**/coverage
+**/npm-debug.log
+app/backend/logs/*.log

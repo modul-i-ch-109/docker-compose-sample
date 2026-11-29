@@ -1,4 +1,6 @@
 # syntax=docker/dockerfile:1
+# Build context: repository root, e.g.
+#   docker build -f dockerfiles/Dockerfile.backend -t backend .
 
 # Backend: Node.js/Express API on port 3000.
 # Base image pinned by version and digest: every build gets the same image.
@@ -9,11 +11,11 @@ USER node
 WORKDIR /usr/src/app
 
 # Dependencies first: this layer is rebuilt only when they change.
-COPY --chown=node:node package.json package-lock.json ./
+COPY --chown=node:node app/backend/package.json app/backend/package-lock.json ./
 RUN npm ci
 
 # Application code
-COPY --chown=node:node . .
+COPY --chown=node:node app/backend/ ./
 
 EXPOSE 3000
 
