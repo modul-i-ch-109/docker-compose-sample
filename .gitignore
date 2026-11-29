@@ -32,4 +32,4 @@ newrelic_agent.log
 coverage
 
 # Backend log files
-backend/logs/*.log
+app/backend/logs/*.log

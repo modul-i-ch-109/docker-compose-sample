@@ -14,11 +14,13 @@
 
 Student template for ICT module 109: a small todo app with a React
 frontend, a Node.js/Express backend and a MongoDB database. Frontend and
-backend come with a `Dockerfile`; the `docker-compose.yml` that runs all
-three together is the assignment.
+backend come with a Dockerfile in `dockerfiles/`; the
+`docker-compose/docker-compose.yml` that runs all three together is the
+assignment.
 
 > [!IMPORTANT]
-> **Assignment 4.3:** write the `docker-compose.yml` for this repository.
+> **Assignment 4.3:** write `docker-compose/docker-compose.yml` for this
+> repository.
 > It is intentionally missing - see [Quick start](#quick-start) and
 > [Hints](#hints).
 
@@ -39,8 +41,8 @@ three together is the assignment.
 
 ## Features
 
-- **Two images to build** - `backend/Dockerfile` and
-  `frontend/Dockerfile`, each with a stage `development`.
+- **Two images to build** - `dockerfiles/Dockerfile.backend` and
+  `dockerfiles/Dockerfile.frontend`, each with a stage `development`.
 - **One image to pull** - MongoDB `mongo:8.3.17` from Docker Hub.
 - **Real service-to-service traffic** - the frontend forwards `/api` to
   the backend, the backend stores todos in MongoDB; both use host names,
@@ -83,11 +85,13 @@ containers.
 ## Quick start
 
 1. Fork or clone this repository.
-2. Create `docker-compose.yml` in the repository root with three services:
-   the database, the backend and the frontend (see [Hints](#hints)).
-3. Build and start:
+2. Create the folder `docker-compose/` and in it `docker-compose.yml` with
+   three services: the database, the backend and the frontend (see
+   [Hints](#hints)).
+3. Build and start - all `docker compose` commands run in `docker-compose/`:
 
    ```sh
+   cd docker-compose
    docker compose up -d --build
    ```
 
@@ -104,15 +108,25 @@ containers.
 | Part | Based on | Port in the container | Important for your compose file |
 |---|---|---|---|
 | Database | image `mongo:8.3.17` | `27017` | stores all data in `/data/db` |
-| Backend | `backend/Dockerfile` | `3000` | expects the database at the host name **`mongo`** |
-| Frontend | `frontend/Dockerfile` | `3000` | forwards `/api` to the host name **`backend`** |
+| Backend | `dockerfiles/Dockerfile.backend` | `3000` | expects the database at the host name **`mongo`** |
+| Frontend | `dockerfiles/Dockerfile.frontend` | `3000` | forwards `/api` to the host name **`backend`** |
+
+<details>
+<summary><strong>Build context and Dockerfile</strong></summary>
+
+The Dockerfiles copy the code from `app/backend/` and `app/frontend/`. The
+build context must therefore be the **repository root**, and the
+Dockerfile is not in the context root but in `dockerfiles/`. Seen from
+`docker-compose/docker-compose.yml`, the repository root is `..`.
+
+</details>
 
 <details>
 <summary><strong>Host names are service names</strong></summary>
 
 The backend connects to `mongodb://mongo:27017/TodoApp`
-(`backend/config/config.json`). The frontend forwards every request to
-`/api` to `http://backend:3000` (`proxy` in `frontend/vite.config.js`).
+(`app/backend/config/config.json`). The frontend forwards every request
+to `/api` to `http://backend:3000` (`proxy` in `app/frontend/vite.config.js`).
 
 In a Docker network the built-in DNS resolves every **service name** to the
 IP address of its container. Choose your service names so that these two
@@ -153,13 +167,15 @@ container, so it survives `docker compose down`.
 
 `docker compose` (with a space) is Docker's current Compose plugin. The old
 `docker-compose` (with a hyphen) is no longer developed. Both read the same
-`docker-compose.yml`.
+`docker-compose.yml` in the current directory, or the file given with
+`-f` (from the repository root:
+`docker compose -f docker-compose/docker-compose.yml up -d`).
 
 </details>
 
 ## Usage
 
-Test checklist for your `docker-compose.yml`:
+Test checklist for your `docker-compose.yml` (run in `docker-compose/`):
 
 | Check | Command | Expected |
 |---|---|---|
@@ -198,9 +214,12 @@ Test checklist for your `docker-compose.yml`:
   that runs the dev servers (Vite, nodemon); the exercise is about
   orchestration, not about production builds.
 - **Host names in config files.** The database address
-  (`backend/config/config.json`) and the API target
-  (`frontend/vite.config.js`) use host names, so the compose file decides
-  the wiring.
+  (`app/backend/config/config.json`) and the API target
+  (`app/frontend/vite.config.js`) use host names, so the compose file
+  decides the wiring.
+- **Folder layout.** Code in `app/`, Dockerfiles in `dockerfiles/`, the
+  compose file in `docker-compose/` - the same layout as the other
+  container exercises of the module.
 - **MongoDB 8.3.17.** Earlier 8.3 releases refuse to start on Linux kernel
   6.19 or newer ("known incompatibility", SERVER-121912); 8.3.17 starts on
   older and newer kernels.
@@ -216,14 +235,19 @@ Test checklist for your `docker-compose.yml`:
 Run the checks locally (Node.js 26):
 
 ```sh
-(cd backend && npm ci && npm run lint)
-(cd frontend && npm ci && npm test && npm run build)
+(cd app/backend && npm ci && npm run lint)
+(cd app/frontend && npm ci && npm test && npm run build)
+docker build -f dockerfiles/Dockerfile.backend -t backend .
+docker build -f dockerfiles/Dockerfile.frontend -t frontend .
 ```
 
 | Path | Content |
 |---|---|
-| `backend/` | Express API: `server.js`, routes in `routes/`, Mongoose model in `models/`, settings in `config/` |
-| `frontend/` | React app: `src/`, Vite config `vite.config.js`, tests `src/*.test.jsx` |
+| `app/backend/` | Express API: `server.js`, routes in `routes/`, Mongoose model in `models/`, settings in `config/` |
+| `app/frontend/` | React app: `src/`, Vite config `vite.config.js`, tests `src/*.test.jsx` |
+| `dockerfiles/` | `Dockerfile.backend`, `Dockerfile.frontend` (build context: repository root) |
+| `docker-compose/` | your `docker-compose.yml` |
+| `.dockerignore` | keeps `node_modules`, builds and logs out of the build context |
 | `docs/img/` | images of this README |
 | `.github/assets/` | banner |
 
