@@ -1,0 +1,25 @@
+{
+  "name": "docker_node_mongo_starter",
+  "version": "1.0.0",
+  "description": "docker starter with node js and mongodb services",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "format": "prettier --write {**/,}*.js",
+    "lint": "prettier --check {**/,}*.js",
+    "dev": "nodemon server.js"
+  },
+  "author": "Syed Afzal",
+  "license": "ISC",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.0",
+    "simple-node-logger": "^21.8.12"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "prettier": "^3.10.1"
+  }
+}
