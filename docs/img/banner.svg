@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
+  <title id="title">Docker Compose Sample</title>
+  <desc id="desc">React frontend, Express backend and MongoDB, connected with Docker Compose</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2545"/>
+      <stop offset="1" stop-color="#1d63ed"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#9cc3ff"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="320" rx="16" fill="url(#bg)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#ffffff">
+    <text x="64" y="112" font-size="46" font-weight="700">Docker Compose Sample</text>
+    <text x="64" y="156" font-size="22" fill="#d6e4ff">Assignment 4.3 · Orchestrate a full-stack app</text>
+    <text x="64" y="252" font-size="18" fill="#9cc3ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">$ docker compose up -d --build</text>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
+    <g>
+      <rect x="800" y="70" width="150" height="72" rx="12" fill="#ffffff" fill-opacity="0.12" stroke="#9cc3ff"/>
+      <text x="875" y="102" font-size="20" font-weight="600" fill="#ffffff">frontend</text>
+      <text x="875" y="126" font-size="15" fill="#d6e4ff">React · :3000</text>
+    </g>
+    <g>
+      <rect x="1050" y="70" width="150" height="72" rx="12" fill="#ffffff" fill-opacity="0.12" stroke="#9cc3ff"/>
+      <text x="1125" y="102" font-size="20" font-weight="600" fill="#ffffff">backend</text>
+      <text x="1125" y="126" font-size="15" fill="#d6e4ff">Express API</text>
+    </g>
+    <g>
+      <rect x="1050" y="196" width="150" height="72" rx="12" fill="#ffffff" fill-opacity="0.12" stroke="#9cc3ff"/>
+      <text x="1125" y="228" font-size="20" font-weight="600" fill="#ffffff">mongo</text>
+      <text x="1125" y="252" font-size="15" fill="#d6e4ff">MongoDB 8.3</text>
+    </g>
+    <path d="M950 106H1046" stroke="#9cc3ff" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M1125 142V192" stroke="#9cc3ff" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="998" y="96" font-size="14" fill="#d6e4ff">/api</text>
+    <text x="875" y="236" font-size="16" fill="#ffffff" font-weight="600">docker-compose.yml</text>
+    <text x="875" y="258" font-size="14" fill="#d6e4ff">your task ✎</text>
+    <rect x="770" y="206" width="210" height="70" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-dasharray="6 6"/>
+  </g>
+</svg>
