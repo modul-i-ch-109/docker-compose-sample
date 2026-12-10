@@ -4,6 +4,10 @@ import "./App.scss";
 import AddTodo from "./components/AddTodo";
 import TodoList from "./components/TodoList";
 
+// The browser calls the backend directly (no proxy). Set VITE_API_URL to the
+// backend address as seen from the browser, e.g. http://localhost:3001.
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
+
 export default class App extends React.Component {
   constructor(props) {
     super(props);
@@ -15,7 +19,7 @@ export default class App extends React.Component {
 
   componentDidMount() {
     axios
-      .get("/api")
+      .get(`${API_URL}/api`)
       .then((response) => {
         this.setState({
           todos: response.data.data,
@@ -26,7 +30,7 @@ export default class App extends React.Component {
 
   handleAddTodo = (value) => {
     axios
-      .post("/api/todos", { text: value })
+      .post(`${API_URL}/api/todos`, { text: value })
       .then(() => {
         this.setState({
           todos: [...this.state.todos, { text: value }],

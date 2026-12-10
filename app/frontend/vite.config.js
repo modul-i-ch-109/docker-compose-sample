@@ -8,11 +8,6 @@ export default defineConfig({
     host: true,
     port: 3000,
     strictPort: true,
-    proxy: {
-      // Forward /api calls to the backend service. "backend" is the Compose service
-      // name, resolved by Docker's built-in DNS.
-      '/api': process.env.API_URL || 'http://backend:3000',
-    },
   },
   css: {
     preprocessorOptions: {

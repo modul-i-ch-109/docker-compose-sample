@@ -19,5 +19,5 @@ COPY --chown=node:node app/frontend/ ./
 
 EXPOSE 3000
 
-# Vite dev server (see vite.config.js: port 3000, proxy /api -> backend).
+# Vite dev server on port 3000. The browser calls the backend directly at VITE_API_URL.
 CMD ["npm", "start"]

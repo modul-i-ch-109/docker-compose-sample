@@ -125,8 +125,9 @@ Dockerfile is not in the context root but in `dockerfiles/`. Seen from
 <summary><strong>Host names are service names</strong></summary>
 
 The backend connects to `mongodb://mongo:27017/TodoApp`
-(`app/backend/config/config.json`). The frontend forwards every request
-to `/api` to `http://backend:3000` (`proxy` in `app/frontend/vite.config.js`).
+(`app/backend/config/config.json`). The frontend does not proxy: the
+browser calls the backend directly at `VITE_API_URL` (default
+`http://localhost:3001`, see `app/frontend/src/App.jsx`).
 
 In a Docker network the built-in DNS resolves every **service name** to the
 IP address of its container. Choose your service names so that these two
@@ -135,11 +136,11 @@ addresses work - or adapt the files.
 </details>
 
 <details>
-<summary><strong>Only one port to the outside</strong></summary>
+<summary><strong>Publish only what the browser needs</strong></summary>
 
-The browser only talks to the frontend (port `3000`). It never reaches the
-backend or the database directly: the frontend forwards `/api` internally.
-Publish only what the browser needs.
+The browser loads the app from the frontend (port `3000`) and calls the API
+on the backend directly (port `3001`). The database is never reachable from
+outside. Publish only what the browser needs.
 
 </details>
 
